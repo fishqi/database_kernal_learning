@@ -1,0 +1,31 @@
+<mxfile host="Electron" modified="2026-12-03T07:35:39.964Z" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/22.1.2 Chrome/114.0.5735.289 Electron/25.9.4 Safari/537.36" etag="3LYklLTPF2CVHjzdOxwV" version="22.1.2" type="device">
+  <diagram name="第 1 页" id="1mL5ge4q2pbmrBmHIy7-">
+    <mxGraphModel dx="2051" dy="767" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="lgA-8L3sk5l3eXg1-0ns-1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="160" y="130" width="390" height="470" as="geometry" />
+        </mxCell>
+        <mxCell id="lgA-8L3sk5l3eXg1-0ns-2" value="page_0:file_header" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="190" y="150" width="330" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lgA-8L3sk5l3eXg1-0ns-3" value="page_1:re" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="190" y="260" width="330" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lgA-8L3sk5l3eXg1-0ns-4" value="page_2:data" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="190" y="380" width="330" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lgA-8L3sk5l3eXg1-0ns-5" value="page_N:data" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="190" y="500" width="330" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lgA-8L3sk5l3eXg1-0ns-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="lgA-8L3sk5l3eXg1-0ns-6" target="lgA-8L3sk5l3eXg1-0ns-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lgA-8L3sk5l3eXg1-0ns-6" value="uint32_t magic;&lt;br&gt;uint32_t version;&lt;br&gt;uint32_t page_id;&lt;br&gt;uint16_t page_type;&lt;br&gt;uint16_t_check_sum;&lt;br&gt;uint32_t page_count;" style="rounded=0;whiteSpace=wrap;html=1;align=left;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="-160" y="130" width="140" height="100" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

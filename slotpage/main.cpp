@@ -75,5 +75,19 @@ int main() {
         return 0;
     }
     printf("find key's  value is %s value size is %d\n", value, value_size);
-
+    
+    ret = slot_page->DeleteRecord(0);
+    if(-1 == ret) {
+        printf("delete record error\n");
+        return 0;
+    }
+    printf("delete record success\n");
+    
+    memset(value, 0, 1024);
+    ret = slot_page->FindKey("name", 4, value, value_size);
+    if(-1 == ret) {
+        printf("find key error\n");
+        return 0;
+    }
+    printf("find key's  value is %s value size is %d\n", value, value_size);
 }

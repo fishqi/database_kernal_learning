@@ -1,0 +1,5 @@
+if(EXISTS "/Users/qixianghui/Documents/学习计划/数据库开发/database_kernal_learning/compact/build/compact_tests[1]_tests.cmake")
+  include("/Users/qixianghui/Documents/学习计划/数据库开发/database_kernal_learning/compact/build/compact_tests[1]_tests.cmake")
+else()
+  add_test(compact_tests_NOT_BUILT compact_tests_NOT_BUILT)
+endif()

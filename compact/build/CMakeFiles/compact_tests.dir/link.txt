@@ -1,0 +1,1 @@
+/Library/Developer/CommandLineTools/usr/bin/c++  -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX13.3.sdk -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/compact_tests.dir/main.cpp.o -o compact_tests  libcompact_page.a /opt/homebrew/lib/libgtest_main.a /opt/homebrew/lib/libgtest.a 

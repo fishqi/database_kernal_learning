@@ -1,0 +1,2 @@
+/Library/Developer/CommandLineTools/usr/bin/ar qc libcompact_page.a CMakeFiles/compact_page.dir/Page.cpp.o CMakeFiles/compact_page.dir/SlotPage.cpp.o
+/Library/Developer/CommandLineTools/usr/bin/ranlib libcompact_page.a

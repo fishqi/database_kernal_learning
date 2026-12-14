@@ -18,6 +18,7 @@ int SlotPage::Init(Page *page) {
     //填充slot_page_header
     slot_page_header_t header;
     header.slot_count = 0;
+    header.record_num = 0;
     header.lower = PAGE_HEADER_SIZE+SLOT_PAGE_HEADER_SIZE;
     header.upper = PAGE_SIZE;
     memcpy(m_page->GetData()+PAGE_HEADER_SIZE, &header, sizeof(slot_page_header_t));
@@ -55,7 +56,8 @@ int SlotPage::InsertData(const char *key, int key_size, const char *value, int v
     slot_t slot;
     slot.offset = header.upper-record_size;
     slot.length = record_size;
-    
+    slot.status = SLOT_VALID;
+
     //先写data数据
     ret = m_page->WriteBytes(data, slot.offset, slot.length);
     free(data);
@@ -69,6 +71,7 @@ int SlotPage::InsertData(const char *key, int key_size, const char *value, int v
     int slot_id = header.slot_count;
     //更新header
     header.slot_count++;
+    header.record_num++;
     header.lower += sizeof(slot_t);
     header.upper -= slot.length;
     memcpy(m_page->GetData()+PAGE_HEADER_SIZE, &header, sizeof(slot_page_header_t));
@@ -81,10 +84,11 @@ int SlotPage::InsertData(const char *key, int key_size, const char *value, int v
 
 int SlotPage::ReadData(unsigned int slot_id, char *key, int &key_size, char *value, int &value_size) {
     if(NULL==key || NULL==value) return -1;
-
+    
     slot_t slot;
     int ret = GetSlot(slot_id, &slot);
     if(-1 == ret) return -1;
+    if(SLOT_VALID != slot.status) return -1;//检查状态
     char *data = m_page->GetData();
     ret = DeSerializeData(key, key_size, value, value_size, data+slot.offset);
     
@@ -103,6 +107,7 @@ int SlotPage::FindKey(const char *key, int key_size, char *value, int &value_siz
         slot_t slot;
         int ret = GetSlot(i, &slot);
         if(-1 == ret) return -1;
+        if(SLOT_VALID != slot.status) continue;//检查状态
         char *data = m_page->GetData();
         if(0 == memcmp(data+slot.offset+sizeof(int), key, key_size) ) {
             memcpy(&value_size, data+slot.offset+sizeof(int)+key_size, sizeof(int));
@@ -113,18 +118,44 @@ int SlotPage::FindKey(const char *key, int key_size, char *value, int &value_siz
     return -1;
 }
 
+int SlotPage::DeleteRecord(unsigned int slot_id) {
+    //获取并修改slot
+    slot_t slot;
+    int ret = GetSlot(slot_id, &slot);
+    if(-1 == ret) return -1;
+    slot.status = SLOT_INVALID;
+    ret = SetSlot(slot_id, &slot);
+    if(-1 == ret) return -1;
+    
+    //修改record num
+    slot_page_header_t header;
+    memcpy(&header, m_page->GetData()+PAGE_HEADER_SIZE, sizeof(slot_page_header_t));
+    header.record_num--;
+    memcpy(m_page->GetData()+PAGE_HEADER_SIZE, &header, sizeof(slot_page_header_t));
+    return 0;
+}
+
 int SlotPage::GetSlot(int slot_id, slot_t* slot) {
     slot_page_header_t header;
     memcpy(&header, m_page->GetData()+PAGE_HEADER_SIZE, sizeof(slot_page_header_t));
     if(slot_id<0 || slot_id>=header.slot_count) return -1;
 
     off_t slot_offset = slot_id*sizeof(slot_t)+PAGE_HEADER_SIZE + SLOT_PAGE_HEADER_SIZE;
-    char *data = m_page->GetData();
-    if(NULL==data) return -1;
     memset(slot, 0, sizeof(slot_t));
-    memcpy(slot, data+slot_offset, sizeof(slot_t));
+    memcpy(slot, m_page->GetData()+slot_offset, sizeof(slot_t));
     return 0;
 }
+
+int SlotPage::SetSlot(int slot_id, slot_t* slot) {
+    slot_page_header_t header;
+    memcpy(&header, m_page->GetData()+PAGE_HEADER_SIZE, sizeof(slot_page_header_t));
+    if(slot_id<0 || slot_id>=header.slot_count) return -1;
+
+    off_t slot_offset = slot_id*sizeof(slot_t)+PAGE_HEADER_SIZE + SLOT_PAGE_HEADER_SIZE;
+    memcpy(m_page->GetData()+slot_offset, slot, sizeof(slot_t));
+    return 0;
+}
+
 
 int SlotPage::SerializeData(const char *key, int key_size, const char *value, int value_size, char *data) {
     if(NULL==key || NULL==value || key_size<=0 || value_size<=0) {
